@@ -474,7 +474,7 @@ export function AuthButton({
                             className="ui-button ui-button--secondary ui-button--sm"
                             onClick={() => setOpen(false)}
                         >
-                            Your profile
+                            Profile
                         </Link>
                     )}
                     <button

@@ -97,8 +97,11 @@ export default function Map() {
             <div className="info-column">
                 <div className="info-header">
                     <div className="welcome-topbar">
-                        <span className="welcome-brand">Thirds</span>
-                        <AuthButton user={user} loading={loading} onSignOut={signOut} />
+                        <Link 
+                            className="welcome-brand"
+                            to="/"
+                        >Thirds</Link>
+                        <AuthButton user={user} loading={loading} onSignOut={signOut} profileTo='/profile' />
                     </div>
                     <p className="info-title">Find Spaces:</p>
                     <div className="zip-form">

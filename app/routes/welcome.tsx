@@ -42,7 +42,7 @@ export default function Welcome() {
                     {/* Top bar: brand on the left, sign in / profile on the right */}
                     <div className="welcome-topbar">
                         <span className="welcome-brand">Thirds</span>
-                        <AuthButton user={user} loading={loading} onSignOut={signOut} />
+                        <AuthButton user={user} loading={loading} onSignOut={signOut} profileTo="/profile" />
                     </div>
 
                     {/* Hero */}
@@ -98,6 +98,17 @@ export default function Welcome() {
                             />
                         </Stack>
                     </LabeledCard>
+
+{/*}
+                    <Card>
+                        <Stack gap="md">
+                            <Text>
+                                Find events at third spaces near you! Choose from our list of public events to find something
+                                that interests you.
+                            </Text>
+                        </Stack>
+                    </Card>
+*/}
                 </Stack>
             </Container>
         </Page>

@@ -61,6 +61,7 @@
     background: var(--mint);
     border-right: 3px solid var(--ink);
     overflow-y: scroll;
+    overflow-x: hidden;
 }
 
 /* Everything above the list stays put; only the list scrolls */
@@ -82,11 +83,14 @@
 .info-title {
     margin: 0 0 1rem;
     font-family: var(--display);
-    font-weight: 800;
-    font-size: 1.75rem;
+    font-weight: 500;
+    font-size: 1.15rem;
     line-height: 1.05;
     letter-spacing: -0.02em;
     max-width: 14rem;
+    margin-bottom: 8px;
+    margin-top: 12px;
+    margin-left: 4px;
 }
 
 /* ---------- Zip code form ---------- */

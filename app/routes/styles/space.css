@@ -16,7 +16,7 @@
     position: relative;
     min-height: 100vh;
     box-sizing: border-box;
-    padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 3rem) 5rem;
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 15vw, 15rem) 5rem;
     background:
         radial-gradient(circle at 92% 8%, var(--sky) 0 9rem, transparent 9.05rem),
         radial-gradient(circle at 4% 96%, var(--lilac) 0 11rem, transparent 11.05rem),
@@ -26,6 +26,8 @@
     font-size: 1.0625rem;
     line-height: 1.65;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 .space-main-component *,

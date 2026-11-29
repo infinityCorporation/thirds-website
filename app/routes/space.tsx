@@ -57,6 +57,8 @@ export default function Space() {
                     ]}
                 />
             </div>
+
+            {/** Need a create event button for signed in users */}
         </div>
     );
 }
