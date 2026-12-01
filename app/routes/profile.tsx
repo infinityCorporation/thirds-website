@@ -5,6 +5,9 @@ import {
     Container,
     Stack,
     Card,
+    Heading,
+    Text,
+    EmptyState,
 } from '~/components/Components'
 import auth from '../../firebase';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -34,6 +37,20 @@ export default function Profile() {
                                 user.email ? <p>{user.email}</p> : <></>
                             }
                         </Stack>
+                    </Card>
+
+                    <Card tone='lilac' >
+                        <Heading>Your Spaces:</Heading>
+                        <EmptyState title="No Spaces Saved" >
+                            Save some spaces and they will show up here!
+                        </EmptyState>
+                    </Card>
+
+                    <Card tone="sky">
+                        <Heading>Your Events:</Heading>
+                        <EmptyState title="No Events" >
+                            RSVP to some events, and we'll make sure they're here!
+                        </EmptyState>
                     </Card>
                 </Stack>
             </Container>
