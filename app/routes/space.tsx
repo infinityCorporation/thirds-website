@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useSearchParams } from "react-router";
 import { DROP_POINTS } from "~/data/locations";
 import './styles/space.css';
@@ -18,6 +19,7 @@ import {
     Stack, 
     Text, 
     Title,
+    FavoriteButton
 } from "~/components/Components";
 import { useAuthUser } from "~/hooks/useAuthUser";
 
@@ -26,6 +28,7 @@ export default function Space() {
     const navigate = useNavigate();
     const location = useLocation();
     const { user, loading, signOut } = useAuthUser();
+    const [saved, setSaved] = useState(false);
 
     const id = Number(searchParams.get("id"));
     const space: any = DROP_POINTS.find(x => x.id === id);
@@ -37,6 +40,17 @@ export default function Space() {
             navigate("/");
         }
     };
+
+    const handleToggleSave = () => {
+        if (!user) {
+            navigate("/login");
+            return;
+        }
+
+        setSaved((s) => !s);
+
+        // Add saving logic here when db is set up and api is finished
+    }
 
     const activities = (): string[] => {
         const active_description: string = space.activity_description;
@@ -59,16 +73,6 @@ export default function Space() {
         );
     }
 
-// Imports for the top of your Space file (replaces the old backButton / goBack code):
-//
-
-// import { useAuthUser } from "~/hooks/useAuthUser";
-// import "./styles/space.css";
-//
-// Inside the component, before the returns:
-// const { user, loading, signOut } = useAuthUser();
-
-    // Not found state
     if (!space) {
         return (
             <Page>
@@ -97,6 +101,7 @@ export default function Space() {
                     {/* Hero */}
                     <header className="space-hero">
                         <Title>{space.name}</Title>
+                        <FavoriteButton saved={saved} onToggle={handleToggleSave} />
                     </header>
 
                     <Description>{space.description}</Description>

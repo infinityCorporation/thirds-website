@@ -692,6 +692,33 @@ a.ui-button {
     to   { opacity: 1; transform: scale(1) translateY(0); }
 }
 
+/* ============================================================
+   Favorite button
+   ============================================================ */
+.ui-fav-heart {
+    flex: none;
+    fill: transparent;
+    stroke: var(--ui-ink);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+    transition: fill 0.15s ease;
+}
+.ui-fav--saved,
+.ui-fav--saved:hover:not(:disabled) {
+    background: var(--ui-sky);
+}
+.ui-fav--saved .ui-fav-heart {
+    fill: var(--ui-tangerine);
+}
+.ui-fav-heart--pop {
+    animation: ui-heart-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes ui-heart-pop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.5) rotate(-8deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+
 
 /* ============================================================
    Motion preferences

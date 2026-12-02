@@ -9,5 +9,6 @@ export default [
     route("/profile", "./routes/profile.tsx"),
     route("/events", "./routes/events.tsx"),
     route("/create/event", "./routes/create-event.tsx"),
+    route("/safety", "./routes/safety.tsx"),
 ] satisfies RouteConfig;
 
